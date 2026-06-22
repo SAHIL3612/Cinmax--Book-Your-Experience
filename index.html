@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineMax — Book Your Experience</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- PARTICLES BACKGROUND -->
+  <div id="particles"></div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <span class="logo-icon">🎬</span>
+      <span class="logo-text">CineMax</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#movies">Movies</a></li>
+      <li><a href="#booking">Book Now</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-user">
+      <span class="user-avatar">👤</span>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Now Showing</p>
+      <h1 class="hero-title">
+        The Best Seat<br />
+        <span class="gradient-text">Is Yours.</span>
+      </h1>
+      <p class="hero-sub">Book movie tickets in seconds. Premium screens, real-time seat selection, instant confirmation.</p>
+      <a href="#movies" class="btn-primary">Explore Movies</a>
+    </div>
+    <div class="hero-visual">
+      <div class="film-reel">
+        <div class="reel-circle outer"></div>
+        <div class="reel-circle middle"></div>
+        <div class="reel-circle inner"></div>
+        <div class="reel-spokes">
+          <div class="spoke"></div><div class="spoke"></div>
+          <div class="spoke"></div><div class="spoke"></div>
+          <div class="spoke"></div><div class="spoke"></div>
+        </div>
+        <span class="reel-emoji">🎞️</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOVIES SECTION -->
+  <section class="movies-section" id="movies">
+    <div class="section-header">
+      <p class="section-eyebrow">What's Playing</p>
+      <h2 class="section-title">Choose Your Film</h2>
+    </div>
+    <div class="movies-grid" id="moviesGrid"></div>
+  </section>
+
+  <!-- BOOKING SECTION -->
+  <section class="booking-section" id="booking">
+    <div class="section-header">
+      <p class="section-eyebrow">Reserve Your Spot</p>
+      <h2 class="section-title">Book Tickets</h2>
+    </div>
+
+    <div class="booking-wrapper">
+      <!-- STEP INDICATOR -->
+      <div class="steps-bar">
+        <div class="step active" data-step="1">
+          <div class="step-circle">1</div>
+          <span>Movie</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="2">
+          <div class="step-circle">2</div>
+          <span>Seats</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="3">
+          <div class="step-circle">3</div>
+          <span>Details</span>
+        </div>
+        <div class="step-line"></div>
+        <div class="step" data-step="4">
+          <div class="step-circle">4</div>
+          <span>Confirm</span>
+        </div>
+      </div>
+
+      <!-- FORM STEPS -->
+      <div class="form-container">
+
+        <!-- STEP 1: Movie Selection -->
+        <div class="form-step active" id="step1">
+          <h3 class="step-heading">Select Movie & Show</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Movie</label>
+              <select id="movieSelect">
+                <option value="">-- Choose a Movie --</option>
+                <option value="Interstellar">Interstellar (Sci-Fi)</option>
+                <option value="Avatar 3">Avatar 3 (Action/Sci-Fi)</option>
+                <option value="Dune Part 3">Dune: Part Three (Adventure)</option>
+                <option value="The Batman 2">The Batman 2 (Thriller)</option>
+                <option value="Oppenheimer 2">Oppenheimer II (Drama)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" id="showDate" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Show Time</label>
+              <select id="showTime">
+                <option value="">-- Choose Time --</option>
+                <option>10:00 AM</option>
+                <option>1:30 PM</option>
+                <option>4:00 PM</option>
+                <option>7:30 PM</option>
+                <option>10:00 PM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Screen Type</label>
+              <select id="screenType">
+                <option value="">-- Screen --</option>
+                <option value="Standard">Standard</option>
+                <option value="IMAX">IMAX (+₹150)</option>
+                <option value="4DX">4DX (+₹250)</option>
+                <option value="Dolby">Dolby Atmos (+₹100)</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn-next" onclick="goToStep(2)">Next: Choose Seats →</button>
+        </div>
+
+        <!-- STEP 2: Seat Selection -->
+        <div class="form-step" id="step2">
+          <h3 class="step-heading">Pick Your Seats</h3>
+          <div class="screen-label">🎬 SCREEN</div>
+          <div class="seat-grid" id="seatGrid"></div>
+          <div class="seat-legend">
+            <div class="legend-item"><div class="legend-box available"></div> Available</div>
+            <div class="legend-item"><div class="legend-box selected"></div> Selected</div>
+            <div class="legend-item"><div class="legend-box booked"></div> Booked</div>
+          </div>
+          <div class="selected-info" id="selectedInfo">No seats selected</div>
+          <div class="step-btns">
+            <button class="btn-back" onclick="goToStep(1)">← Back</button>
+            <button class="btn-next" onclick="goToStep(3)">Next: Your Details →</button>
+          </div>
+        </div>
+
+        <!-- STEP 3: User Details -->
+        <div class="form-step" id="step3">
+          <h3 class="step-heading">Your Details</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="userName" placeholder="Enter your full name" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="userEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="userPhone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label>Number of Tickets</label>
+              <select id="ticketCount">
+                <option>1</option><option>2</option><option>3</option>
+                <option>4</option><option>5</option><option>6</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group full-width">
+            <label>Payment Method</label>
+            <div class="payment-options">
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="UPI" checked /> UPI
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="Card" /> Credit / Debit Card
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="NetBanking" /> Net Banking
+              </label>
+              <label class="pay-opt">
+                <input type="radio" name="payment" value="Wallet" /> Wallet
+              </label>
+            </div>
+          </div>
+          <div class="step-btns">
+            <button class="btn-back" onclick="goToStep(2)">← Back</button>
+            <button class="btn-next" onclick="goToStep(4)">Review Booking →</button>
+          </div>
+        </div>
+
+        <!-- STEP 4: Confirmation -->
+        <div class="form-step" id="step4">
+          <h3 class="step-heading">Booking Summary</h3>
+          <div class="summary-card" id="summaryCard"></div>
+          <div class="price-breakdown" id="priceBreakdown"></div>
+          <div class="step-btns">
+            <button class="btn-back" onclick="goToStep(3)">← Edit</button>
+            <button class="btn-confirm" onclick="confirmBooking()">🎟️ Confirm & Pay</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SUCCESS MODAL -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+      <div class="modal-confetti" id="confettiContainer"></div>
+      <div class="tick-anim">✅</div>
+      <h2 class="modal-title">Booking Confirmed!</h2>
+      <p class="modal-sub">Your tickets have been booked. Check your email for details.</p>
+      <div class="booking-id" id="bookingId"></div>
+      <button class="btn-primary" onclick="closeModal()">Book Another Ticket</button>
+    </div>
+  </div>
+
+  <!-- CONTACT SECTION -->
+  <section class="contact-section" id="contact">
+    <div class="section-header">
+      <p class="section-eyebrow">Get In Touch</p>
+      <h2 class="section-title">Need Help?</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h4>Call Us</h4>
+        <p>+91 98765 43210</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h4>Email Us</h4>
+        <p>support@cinemax.in</p>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📍</div>
+        <h4>Visit Us</h4>
+        <p>Surat, Gujarat, India</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <p>© 2026 CineMax. All rights reserved. | Made with 🎬 for college project.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
